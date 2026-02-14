@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ===== Music Control Button ===== */
+#musicControl{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#ff1744;
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    z-index:999;
+    font-size:14px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== Floating Side Hearts ===== */
+.sideHearts{
+    position:fixed;
+    width:160px;
+    height:160px;
+    object-fit:cover;
+
+    clip-path:polygon(
+        50% 90%, 90% 55%, 90% 25%,
+        70% 5%, 50% 20%, 30% 5%,
+        10% 25%, 10% 55%
+    );
+
+    animation:floatBeat 5s ease-in-out infinite;
+    z-index:1;
+    pointer-events:none;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+#leftHeart{
+    left:40px;
+    top:35%;
+}
+
+#rightHeart{
+    right:40px;
+    top:35%;
+}
+
+/* Combined animation (prevents position breaking) */
+@keyframes floatBeat{
+    0%{ transform:translateY(0) scale(1);}
+    50%{ transform:translateY(-25px) scale(1.08);}
+    100%{ transform:translateY(0) scale(1);}
+}
+
+/* ===== Main Content ===== */
+.container{
+    padding:30px;
+    max-width:650px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+.message{
+    font-size:1.3em;
+    margin-top:20px;
+    opacity:0;
+    transition:1s;
+}
+
+.buttons{
+    margin-top:30px;
+    display:none;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yesBtn{ background:#ff1744;color:white; }
+#noBtn{ background:#444;color:white; }
+
+#proposal{
+    display:none;
+    margin-top:30px;
+    animation:fadeIn 2s;
+}
+
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:180px;
+    border-radius:15px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(.7);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Background Music ===== -->
+<audio id="bgm" loop>
+<source src="flute.mp3" type="audio/mpeg">
+</audio>
+
+<div id="musicControl" onclick="toggleMusic()">🔊 Play Music</div>
+
+<!-- ===== Side Hearts (Always Visible) ===== -->
+<img src="heart.jpg" class="sideHearts" id="leftHeart">
+<img src="heart.jpg" class="sideHearts" id="rightHeart">
+
+<div class="container">
+
+<h1>Hi Madhu… ❤️</h1>
+
+<div id="msg1" class="message">How are you?</div>
+<div id="msg2" class="message">I hope you're doing fine…</div>
+<div id="msg3" class="message">How is your life going?</div>
+<div id="msg4" class="message">It's been so long since I saw you…</div>
+<div id="msg5" class="message">It's been 5 years… I missed you so much.</div>
+<div id="msg6" class="message">There is something I always wanted to tell you…</div>
+
+<div class="buttons" id="question">
+<h2>Will You Be My Valentine? 💖</h2>
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No 😢</button>
+</div>
+
+<div id="proposal">
+<h1>❤️ I LIKE YOU SO MUCH MADHUMITA ❤️</h1>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+<p>🌹💖🌹💖🌹</p>
+</div>
+
+</div>
+
+<script>
+const music=document.getElementById("bgm");
+
+/* ===== Play / Mute Toggle ===== */
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        document.getElementById("musicControl").innerHTML="🔇 Mute Music";
+    }else{
+        music.pause();
+        document.getElementById("musicControl").innerHTML="🔊 Play Music";
+    }
+}
+
+/* ===== Message Flow ===== */
+let delay=1500;
+
+function show(id,time){
+    setTimeout(()=>{
+        document.getElementById(id).style.opacity=1;
+    },time);
+}
+
+show("msg1",delay);
+show("msg2",delay+=2000);
+show("msg3",delay+=2000);
+show("msg4",delay+=2500);
+show("msg5",delay+=2500);
+show("msg6",delay+=2500);
+
+setTimeout(()=>{
+    document.getElementById("question").style.display="block";
+},delay+=3000);
+
+/* YES Button */
+document.getElementById("yesBtn").onclick=function(){
+    document.getElementById("question").style.display="none";
+    document.getElementById("proposal").style.display="block";
+};
+
+/* NO Button Shrink */
+let size=1,clicks=0;
+document.getElementById("noBtn").onclick=function(){
+    clicks++;
+    size-=0.15;
+    this.style.transform=`scale(${size})`;
+    if(clicks>=5){ this.style.display="none"; }
+};
+</script>
+
+</body>
+</html>
